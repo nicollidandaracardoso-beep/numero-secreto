@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo de adivinhação de número secreto com níveis de dificuldade, pontuação e histórico.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Número Secreto</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="container__conteudo">
+
+            <main class="container__informacoes">
+
+                <div class="topo">
+                    <span class="tag">DESAFIO</span>
+
+                    <span class="recorde">
+                        Recorde: <strong id="recorde">0</strong>
+                    </span>
+                </div>
+
+                <div class="container__texto">
+
+                    <h1>
+                        Adivinhe o
+                        <span>número secreto</span>
+                    </h1>
+
+                    <p class="texto__paragrafo" id="mensagem" aria-live="polite">
+                        Escolha um número entre 1 e 10
+                    </p>
+
+                    <p class="dica" id="dica" aria-live="polite">
+                        Digite seu palpite abaixo.
+                    </p>
+
+                </div>
+
+                <div class="dificuldades" role="group" aria-label="Nível de dificuldade">
+
+                    <button
+                        type="button"
+                        class="nivel ativo"
+                        data-min="1"
+                        data-max="10"
+                        data-pontos="100">
+                        <strong>Fácil</strong>
+                        <small>1 - 10</small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="nivel"
+                        data-min="1"
+                        data-max="50"
+                        data-pontos="200">
+                        <strong>Médio</strong>
+                        <small>1 - 50</small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="nivel"
+                        data-min="1"
+                        data-max="100"
+                        data-pontos="300">
+                        <strong>Difícil</strong>
+                        <small>1 - 100</small>
+                    </button>
+
+                </div>
+
+                <div class="entrada">
+
+                    <label for="chute" class="visualmente-oculto">Seu palpite</label>
+
+                    <input
+                        type="number"
+                        id="chute"
+                        min="1"
+                        max="10"
+                        placeholder="Digite seu palpite"
+                        inputmode="numeric">
+
+                    <button
+                        type="button"
+                        id="btnChutar"
+                        class="btn-principal">
+                        Chutar
+                    </button>
+
+                </div>
+
+                <div class="botoes-secundarios">
+
+                    <button type="button" id="btnNovoJogo" class="btn-secundario">
+                        Novo jogo
+                    </button>
+
+                    <button type="button" id="btnLimpar" class="btn-secundario">
+                        Limpar histórico
+                    </button>
+
+                </div>
+
+                <div class="estatisticas">
+
+                    <div class="estatistica">
+                        <strong id="tentativas">0</strong>
+                        <span>Tentativas</span>
+                    </div>
+
+                    <div class="estatistica">
+                        <strong id="pontos">100</strong>
+                        <span>Pontos</span>
+                    </div>
+
+                    <div class="estatistica">
+                        <strong id="sequencia">0</strong>
+                        <span>Sequência</span>
+                    </div>
+
+                </div>
+
+                <div class="historico">
+
+                    <div class="historico__topo">
+                        <h2>Últimos acertos</h2>
+                        <span id="totalHistorico">0 jogos</span>
+                    </div>
+
+                    <div id="listaHistorico" class="lista-historico"></div>
+
+                </div>
+
+            </main>
+
+            <div class="personagem-area">
+
+                <div class="brilho"></div>
+                <div class="ruido"></div>
+
+                <img
+                    src="img/ia.png"
+                    alt="Personagem futurista pensativo, olhando para o lado"
+                    class="container__imagem-pessoa"
+                    id="personagem">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+
+        <div class="modal__conteudo">
+
+            <div class="trofeu" aria-hidden="true">🏆</div>
+
+            <h2 id="tituloModal">Você acertou!</h2>
+
+            <p id="mensagemModal">Parabéns!</p>
+
+            <div class="resultado">
+
+                <div>
+                    <span>Número</span>
+                    <strong id="numeroModal">0</strong>
+                </div>
+
+                <div>
+                    <span>Pontos</span>
+                    <strong id="pontosModal">0</strong>
+                </div>
+
+            </div>
+
+            <button type="button" id="btnModalNovo" class="btn-principal">
+                Jogar novamente
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
